@@ -29,5 +29,5 @@ Once the Droplet QC files are copied, open a new terminal window and set the wor
 
 ```
 cd ~/Downloads/Dchs_scRNASeq_082025/3_dropletQC/
-rsync -avzh -e ssh "<user_id>@hpcdtn01.rcd.clemson.edu:/path/to/results/DCHS_scRNASeq_081125/analysis/5_dropletQC/*.csv
+rsync -avzh -e ssh "<user_id>@hpcdtn01.rcd.clemson.edu:/path/to/results/DCHS_scRNASeq_081125/analysis/3_dropletQC/*.csv
 ```
