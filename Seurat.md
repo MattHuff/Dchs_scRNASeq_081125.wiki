@@ -310,8 +310,8 @@ gc()
 # Add Condition Information
 h5_seurat_integrated@meta.data <- h5_seurat_integrated@meta.data |>
   dplyr::mutate(condition = dplyr::case_when(sample %in% c("1", "4", "9", "11") ~ "WT",
-                                             sample %in% c("2", "3", "5", "6") ~ "DKO",
-                                             sample %in% c("7", "8", "10", "11") ~ "dICD",
+                                             sample %in% c("2", "3", "5", "6") ~ "KO1",
+                                             sample %in% c("7", "8", "10", "11") ~ "KO2",
                                              .default = "no_condition"))
 
 # Save Integrated RDS
