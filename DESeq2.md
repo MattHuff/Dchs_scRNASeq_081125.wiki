@@ -315,3 +315,84 @@ PseudobulkAnalysis <- function(c, ko = NULL, wt = NULL, overwrite = TRUE, PCA = 
   }
 }
 ```
+
+## Running the Expression
+
+### Comparison 1: Wild-type vs. Knock-out 1
+
+```
+for(c in 1:length(clusters)){
+  PseudobulkAnalysis(c, ko = "KO1", wt = "WT",
+                     overwrite = TRUE,
+                     PCA = TRUE, 
+                     overallHeatMap = TRUE,
+                     dispEst = TRUE, 
+                     scatter = TRUE,
+                     expHeatMap = TRUE, 
+                     volcano = TRUE)
+}
+```
+
+### Comparison 2: Wild-type vs. Knock-out 2
+
+```
+for(c in 1:length(clusters)){
+  PseudobulkAnalysis(c, ko = "KO2", wt = "WT",
+                     overwrite = TRUE,
+                     PCA = TRUE, 
+                     overallHeatMap = TRUE,
+                     dispEst = TRUE, 
+                     scatter = TRUE,
+                     expHeatMap = TRUE, 
+                     volcano = TRUE)
+}
+```
+
+### Comparison 3: Knock-out 2 vs. Knock-out 1
+
+```
+for(c in 1:length(clusters)){
+  PseudobulkAnalysis(c, ko = "KO2", wt = "KO1",
+                     overwrite = TRUE,
+                     PCA = TRUE, 
+                     overallHeatMap = TRUE,
+                     dispEst = TRUE, 
+                     scatter = TRUE,
+                     expHeatMap = TRUE, 
+                     volcano = TRUE)
+}
+```
+
+## Heatmap Visualization
+
+```
+library(ComplexHeatmap)
+
+## List of genes
+new_genes <- c("Ccnt1","Ccnd3", "Ccnjl", "Ccnl2", "Ccnt2", "Ccnh", "Cdc27", 
+               "Cdc40", "Cdc73", "Ccnf", "Ccnl1", "Ccny", "Cdca8", "Cdc42", 
+               "Cdc14b", "Aurka", "Aurkb")
+
+## Get Relative Expression
+avg_expr <- AverageExpression(
+  h5_seurat_class,
+  group.by = "condition",
+  assays = "RNA",
+  slot = "data"
+)
+
+expr_mat <- avg_expr$RNA
+expr_mat <- expr_mat[new_genes, ]
+expr_scaled <- t(scale(t(expr_mat)))
+
+pdf("outputs/de_out/viz_de/Heatmap_RelativeExpression.pdf", width = 6, height = 8)
+Heatmap(expr_scaled,
+        col=colorRampPalette(c("blue", "white", "red"))(100),
+        cluster_rows = FALSE,
+        cluster_columns = FALSE,
+        show_row_names = TRUE,
+        show_column_names = TRUE,
+        name = "Relative Expression Heatmap"
+)
+dev.off()
+```
