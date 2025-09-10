@@ -373,6 +373,9 @@ new_genes <- c("Ccnt1","Ccnd3", "Ccnjl", "Ccnl2", "Ccnt2", "Ccnh", "Cdc27",
                "Cdc40", "Cdc73", "Ccnf", "Ccnl1", "Ccny", "Cdca8", "Cdc42", 
                "Cdc14b", "Aurka", "Aurkb")
 
+## Get Cardio Cells Only (Optional)
+h5_seurat_class <- subset(h5_seurat_class, manual_celltype %in% c("Cardio", "Cardio_Other"))
+
 ## Get Relative Expression
 avg_expr <- AverageExpression(
   h5_seurat_class,
@@ -392,7 +395,7 @@ Heatmap(expr_scaled,
         cluster_columns = FALSE,
         show_row_names = TRUE,
         show_column_names = TRUE,
-        name = "Relative Expression Heatmap"
+        name = "Relative Expression Heatmap - Cardiomyocytes"
 )
 dev.off()
 ```
